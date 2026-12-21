@@ -18,6 +18,7 @@ O escritório contábil gasta boa parte do mês em tarefa repetida: abrir o e-CA
 ## O que a plataforma faz
 
 - **Módulo Fiscal com o SERPRO (Integra Contador)**: canal oficial, sem robô entrando no e-CAC. Usa o certificado digital do escritório e as procurações eletrônicas que os clientes deram ao escritório no e-CAC (a plataforma confere em lote quem está sem procuração). Monitor fiscal da carteira inteira, situação fiscal (SITFIS), Caixa Postal do e-CAC verificada todo dia com aviso de mensagem nova, PGDAS-D, DCTFWeb (conferência e transmissão), DEFIS, parcelamentos (PARCSN, PARCMEI, PERT, RELP), pagamentos, dívida ativa do MEI e medidor do sublimite do Simples
+- **CND federal (certidão negativa)**: o escritório consulta a situação do cliente na Receita, emite a certidão e envia ao portal do cliente pela própria plataforma, sem abrir o site da Receita. Se houver pendência, a certidão não é emitida e a plataforma avisa. A consulta é cobrada pelo SERPRO
 - **Emissão de guias em lote**: DAS, DAS MEI, DARF, DCTFWeb e parcelamento para a carteira inteira. O usuário confere e envia
 - **Guias no automático**: o DAS do Simples (PGDAS-D), a guia da DCTFWeb e o DAS do MEI são emitidos nos dias do mês que o escritório escolhe, com envio agendado, aviso de vencimento (D-3, D-1 e D-0) e conferência de pagamento na Receita
 - **Honorários automáticos**: boleto com Pix gerado todo mês na conta Asaas do escritório e enviado pelo WhatsApp, com avisos antes, no dia e depois do vencimento e baixa automática quando o pagamento é confirmado
