@@ -40,7 +40,7 @@ O escritório contábil gasta boa parte do mês em tarefa repetida: abrir o e-CA
 
 ## Planos
 
-Todos os planos têm a plataforma inteira; muda o tamanho (clientes, equipe, envios e créditos de IA). Número de WhatsApp extra: R$ 69,90/mês.
+Todos os planos têm a plataforma inteira; muda o tamanho (clientes, equipe, envios e créditos de IA).
 
 - Essencial: R$ 249/mês, até 300 clientes, 5 membros, 5 números de WhatsApp, 800 envios em massa/mês, 150 créditos de IA/mês, 2 GB de armazenamento
 - Scale: R$ 497/mês, até 500 clientes, 10 membros, 5 números de WhatsApp, 1.600 envios em massa/mês, 350 créditos de IA/mês, 5 GB de armazenamento
