@@ -50,8 +50,8 @@ Créditos de IA são consumidos pelo assistente, pelos agentes e pelos relatóri
 
 ## Páginas
 
-- Site: https://cubishub.com.br
-- Aplicação: https://app.cubishub.com.br
-- Login: https://app.cubishub.com.br/login
-- Política de Privacidade: /privacidade.html
-- Termos de Uso: /termos.html
+- [Site](https://cubishub.com.br/): visão geral, planos e perguntas frequentes
+- [Soluções](https://cubishub.com.br/solucoes.html): função por função
+- [Aplicação](https://app.cubishub.com.br): acesso de quem já é cliente
+- [Política de Privacidade](https://cubishub.com.br/privacidade.html)
+- [Termos de Uso](https://cubishub.com.br/termos.html)

@@ -72,6 +72,39 @@ function trackConversion(gaEventName, params, fbEventName, fbCustom) {
 }
 </script>
 
+<!-- Origem do anuncio, aceite visivel para o app e cliques de contato -->
+<script>
+(function () {
+  var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+  var chegada = new URLSearchParams(location.search), origem = {};
+  CHAVES.forEach(function (k) { var v = chegada.get(k); if (v) origem[k] = v.slice(0, 200); });
+  try {
+    if (Object.keys(origem).length) sessionStorage.setItem('cubis_origem', JSON.stringify(origem));
+    else origem = JSON.parse(sessionStorage.getItem('cubis_origem') || '{}');
+  } catch (e) {}
+  window.cubisOrigem = Object.keys(origem).length ? origem : null;
+
+  // app.cubishub.com.br nao enxerga o localStorage daqui: o aceite vai num cookie do dominio.
+  window.cubisCookieAceite = function (aceitou) {
+    var dominio = /(^|\.)cubishub\.com\.br$/.test(location.hostname) ? '; domain=.cubishub.com.br' : '';
+    document.cookie = 'cubis_consent=' + (aceitou ? 'granted' : '') + '; path=/; max-age=' +
+      (aceitou ? 15552000 : 0) + '; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '') + dominio;
+  };
+  try { window.cubisCookieAceite(localStorage.getItem('cubishub_cookie_consent') === 'granted'); } catch (e) {}
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.hostname === 'wa.me') trackConversion('contact', { method: 'whatsapp' }, 'Contact');
+    if (a.hostname === 'app.cubishub.com.br' && window.cubisOrigem) {
+      var u = new URL(a.href);
+      Object.keys(window.cubisOrigem).forEach(function (k) { u.searchParams.set(k, window.cubisOrigem[k]); });
+      a.href = u.toString();
+    }
+  }, true);
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cubis.Hub | Software para escritório de contabilidade</title>
 <meta name="description" content="Guias emitidas pelo SERPRO e enviadas em lote no WhatsApp, inclusive nos grupos dos clientes. Aviso de vencimento, XML, portal do cliente e agentes de IA para escritórios de contabilidade." />
@@ -267,7 +300,7 @@ function trackConversion(gaEventName, params, fbEventName, fbCustom) {
     animation: leadPopIn .3s ease;}
 .cookie-banner.open{display: block;}
 .cookie-banner p{font-size: 0.9rem; color: var(--dark-muted); line-height: 1.55; margin-bottom: 16px;}
-.cookie-banner p a{color: var(--green-light); text-decoration: underline;}
+.cookie-banner p a{color: #5A7470; text-decoration: underline;}
 .cookie-banner-actions{display: flex; gap: 10px; flex-wrap: wrap;}
 .cookie-banner .btn-outline{color: var(--dark-fg); border-color: rgba(255,255,255,0.3);}
 .cookie-banner .btn-outline:hover{border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.06);}
@@ -1414,15 +1447,24 @@ function setPricing(mode) {
     submitBtn.disabled = true;
     submitLabel.innerHTML = '<span class="lead-spinner"></span> Enviando...';
 
-    fetch(SUPABASE_URL + '/rest/v1/landing_leads', {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({ name: name, email: email, phone: phone, source: 'cubishub_landing' })
+    function gravar(origem) {
+      var lead = { name: name, email: email, phone: phone, source: 'cubishub_landing' };
+      if (origem) lead.utm = origem;
+      return fetch(SUPABASE_URL + '/rest/v1/landing_leads', {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(lead)
+      });
+    }
+
+    // Guardar a origem nunca pode custar o cadastro: se o banco recusar, grava sem ela.
+    gravar(window.cubisOrigem).then(function (res) {
+      return !res.ok && res.status === 400 && window.cubisOrigem ? gravar(null) : res;
     }).then(function (res) {
       if (!res.ok) throw new Error('request failed');
       formView.style.display = 'none';
@@ -1463,12 +1505,14 @@ function setPricing(mode) {
 
   window.acceptCookies = function () {
     try { localStorage.setItem('cubishub_cookie_consent', 'granted'); } catch (e) {}
+    window.cubisCookieAceite(true);
     grantConsent();
     banner.classList.remove('open');
   };
 
   window.rejectCookies = function () {
     try { localStorage.setItem('cubishub_cookie_consent', 'denied'); } catch (e) {}
+    window.cubisCookieAceite(false);
     banner.classList.remove('open');
   };
 

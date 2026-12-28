@@ -187,6 +187,12 @@ background:var(--hl-bg);max-height:96px;min-height:44px;outline:none;transition:
     var sug = body.querySelector('.hl-sug');
     if (sug) sug.remove();
     add('me', text);
+    try {
+      if (!sessionStorage.getItem(KEY + '_medido') && typeof window.trackConversion === 'function') {
+        sessionStorage.setItem(KEY + '_medido', '1');
+        window.trackConversion('contact', { method: 'chat' }, 'Contact');
+      }
+    } catch (e) {}
     input.value = '';
     input.style.height = '';
     busy = true; sync();
