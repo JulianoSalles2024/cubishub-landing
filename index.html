@@ -32,11 +32,11 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1789367172482808');
-fbq('consent', 'revoke');
+// So segura o Pixel se ainda nao houver aceite salvo: revogar e liberar antes de
+// fbevents.js carregar deixa os eventos presos na fila de quem volta ao site.
+var cubisConsent; try { cubisConsent = localStorage.getItem('cubishub_cookie_consent'); } catch (e) {}
+if (cubisConsent !== 'granted') fbq('consent', 'revoke');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1789367172482808&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 
 <!-- Aplica consentimento salvo (aceite/recusa de visita anterior) -->
@@ -107,7 +107,7 @@ function trackConversion(gaEventName, params, fbEventName, fbCustom) {
     "https://www.instagram.com/cubis.hub",
     "https://www.youtube.com/@Cubis.Hub_official"
   ],
-  "description": "Plataforma white label de gestão contábil com atendimento por WhatsApp, envio de relatórios para a carteira de clientes do próprio escritório, prazos fiscais e documentos para escritórios de contabilidade."
+  "description": "Software para escritórios de contabilidade: módulo fiscal integrado ao SERPRO, envio de guias em lote pelo WhatsApp, captura de XML, portal do cliente e agentes de IA."
 }
 </script>
 <script type="application/ld+json">
